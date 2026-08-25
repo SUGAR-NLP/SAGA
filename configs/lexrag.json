@@ -1,0 +1,11 @@
+{
+  "dataset": "LexRAG",
+  "embedding_model": "Qwen/Qwen3-Embedding-4B",
+  "reranker_model": "Qwen/Qwen3-Reranker-4B",
+  "alpha": 0.6,
+  "top_k": 100,
+  "max_length": 4096,
+  "prefer_document_name": true,
+  "raw_query_instruction": "Given a conversational legal consultation query, retrieve legal statutes that are most relevant to the user's current legal question.",
+  "structured_query_instruction": "Given a conversational legal case description, retrieve statutes that are applicable to the user's current legal question."
+}

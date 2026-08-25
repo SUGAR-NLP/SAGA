@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "saga-legal-retrieval"
+version = "0.1.0"
+description = "Training-free applicability-oriented retrieval for conversational legal search"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  {name = "Xinxuan Lv"},
+  {name = "Minghan Li"},
+  {name = "Guodong Zhou"},
+]
+dependencies = [
+  "faiss-cpu>=1.8.0",
+  "numpy>=1.26.0",
+  "openai>=1.40.0",
+  "torch>=2.1.0",
+  "tqdm>=4.66.0",
+  "transformers>=4.51.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+

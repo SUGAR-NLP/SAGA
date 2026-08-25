@@ -1,0 +1,33 @@
+【输入信息】
+法条名称:
+{article_name}
+
+法条正文:
+{article_content}
+
+【字段定义】
+- article_id: 直接填写法条名称。
+- law_domain: 该法条主要所属法律领域，如“合同”“物权”“担保”“侵权”“继承”“诉讼程序”“一般原则”等。
+- target_subject: 法条主要规范或面向的主体/角色。
+- governed_relations: 法条规范的法律关系、行为类型或事项。
+- prerequisites: 法条适用的前提、构成条件、触发条件；尽量拆成短句。
+- exceptions: 法条中的排除条件、限制条件、例外情形；若正文无明显例外则输出 []。
+- procedural_scope: 该法条更自然出现的阶段，可从以下集合中选一个或多个：
+  ["咨询初期","合同订立前","合同履行中","违约争议中","维权准备","诉前","诉讼中","执行阶段","一般阶段"]
+- legal_effects: 法条一旦适用，主要会带来的法律效果、权利义务或程序后果。
+- issue_tags: 该法条通常回应的典型争点，尽量短语化。
+- evidence_cues: 若要判断该法条是否适用，通常需要核实哪些事实、条件或证据线索；只能基于法条正文自然推出。
+
+【输出 JSON 模板】
+{
+  "article_id": "",
+  "law_domain": "",
+  "target_subject": [],
+  "governed_relations": [],
+  "prerequisites": [],
+  "exceptions": [],
+  "procedural_scope": [],
+  "legal_effects": [],
+  "issue_tags": [],
+  "evidence_cues": []
+}

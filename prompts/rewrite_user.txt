@@ -1,0 +1,11 @@
+【输入信息】
+案件类型: {case_type}
+
+历史提问:
+{history_queries_block}
+
+当前提问:
+{current_query}
+
+请将以上多轮法律咨询内容重写为一条适合法条检索的单轮查询。
+

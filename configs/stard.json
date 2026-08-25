@@ -1,0 +1,10 @@
+{
+  "dataset": "STARD",
+  "embedding_model": "Qwen/Qwen3-Embedding-4B",
+  "alpha": 0.8,
+  "top_k": 100,
+  "max_length": 4096,
+  "prefer_document_name": false,
+  "raw_query_instruction": "Given a Chinese legal question, retrieve legal statutes that are most relevant to the question.",
+  "structured_query_instruction": "Given a legal case description, retrieve statutes that are applicable to the question."
+}

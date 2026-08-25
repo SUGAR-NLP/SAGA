@@ -1,0 +1,42 @@
+【输入信息】
+案件类型: {case_type}
+
+历史提问:
+{history_queries_block}
+
+当前提问:
+{current_query}
+
+【抽取要求】
+1. 只能依据输入中的用户提问信息抽取，不要使用任何外部知识，不要补充输入中未出现的确定事实。
+2. 不要输出法律建议，不要输出法条名称，不要判断最终谁对谁错。
+3. 对于输入中没有明确说明、但会影响法律适用的重要信息，放入 missing_facts。
+4. 如果某项无法确定，优先输出空列表 [] 或 "未知"，不要臆造。
+5. 输出必须是一个 JSON 对象，不能包含任何额外解释文字。
+
+【字段定义】
+- case_type: 对案件类型的规范化表述，可参考输入案件类型，但可做轻微规范化。
+- parties_roles: 当事人及身份/角色，如“购车人”“分期公司”“学校”“未成年人”“赠与人”等。
+- legal_relations: 涉及的法律关系或行为类型，如“分期付款买卖”“保险购买约定”“赠与”“借款”等。
+- core_facts: 当前已知且明确表达的关键事实，尽量短句化。
+- dispute_issues: 当前轮真正要解决的法律争点。
+- remedy_goals: 用户希望确认、主张或实现的目标，如“确认扣车是否合法”“要求返还财产”“如何维权”。
+- procedural_stage: 从以下集合中选择最接近的一项：
+  ["咨询初期","合同订立前","合同履行中","违约争议中","维权准备","诉前","诉讼中","执行阶段","未知"]
+- contract_or_condition_clauses: 与合同约定、前提条件、附加条件、书面要求、约定购买方式等相关的信息；不明确时可写成“某条件是否存在: unknown”。
+- exception_signals: 可能影响适用的例外、限制、特殊身份、特殊程序、抗辩或附加线索。
+- missing_facts: 影响法律适用但输入中未明确的信息，尽量具体。
+
+【输出 JSON 模板】
+{
+  "case_type": "",
+  "parties_roles": [],
+  "legal_relations": [],
+  "core_facts": [],
+  "dispute_issues": [],
+  "remedy_goals": [],
+  "procedural_stage": "",
+  "contract_or_condition_clauses": [],
+  "exception_signals": [],
+  "missing_facts": []
+}
