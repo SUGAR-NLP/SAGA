@@ -5,6 +5,6 @@
   "top_k": 100,
   "max_length": 4096,
   "prefer_document_name": false,
-  "raw_query_instruction": "Given a Chinese legal question, retrieve legal statutes that are most relevant to the question.",
-  "structured_query_instruction": "Given a legal case description, retrieve statutes that are applicable to the question."
+  "raw_query_instruction": "Given a conversational legal consultation query, retrieve legal statutes that are most relevant to the user's current legal question.",
+  "structured_query_instruction": "Given a conversational legal case description, retrieve statutes that are applicable to the user's current legal question."
 }

@@ -49,7 +49,7 @@ Convert each benchmark to the JSONL and qrels formats described in [docs/DATA_FO
 - LexRAG: <https://github.com/CSHaitao/LexRAG>
 - STARD: <https://github.com/oneal2000/STARD>
 
-For LexRAG, build the user-only history field from each released query split with:
+For LexRAG, copy the released `law_library.jsonl` to `data/lexrag/laws.jsonl`. Create SAGA's own conversation-level splits from the released dataset (not official LexRAG splits), then build user-only histories:
 
 ```bash
 python scripts/prepare_lexrag_splits.py \
@@ -120,9 +120,25 @@ python scripts/fuse.py \
   --output outputs/lexrag/test_saga.tsv
 ```
 
-Use `alpha=0.8` for STARD. The complete settings are in `configs/lexrag.json` and `configs/stard.json`.
+The raw-stream weights were selected on LexRAG development (0.6) and STARD training (0.8). STARD official development is for reporting. Both streams retrieve 100 documents each; fusion keeps their full union. MRR is computed over the submitted ranking, not truncated at 10.
 
 The same three-stage workflow can also be run with `scripts/run_saga.sh`. Set `DOCID_MODE=name` for LexRAG and leave the default `DOCID_MODE=id` for STARD.
+
+### STARD
+
+From the repository root, point STARD at the benchmark's data directory. The converter reads the official split files, not annotated query metadata.
+
+```bash
+STARD=/path/to/STARD/data
+python scripts/prepare_stard.py --data-dir "$STARD" --output-dir data/stard
+python scripts/generate_caf.py --queries data/stard/dev_queries.jsonl --output outputs/stard/dev_caf.jsonl
+python scripts/generate_aaf.py --laws data/stard/laws.jsonl --output outputs/stard/aaf.jsonl
+DOCID_MODE=id bash scripts/run_saga.sh data/stard/dev_queries.jsonl data/stard/laws.jsonl \
+  outputs/stard/dev_caf.jsonl outputs/stard/aaf.jsonl data/stard/qrels_dev.tsv \
+  Qwen/Qwen3-Embedding-4B 0.8 outputs/stard
+```
+
+Generation sends text to the configured API and may incur charges. Review dataset terms before sending data. Use separate output paths for different models or prompts: generation resumes by ID.
 
 The sparse baseline is available through `scripts/bm25.py`. Rewrite, summary, and HyDE query views are generated with `scripts/generate_query_view.py`; multiple runs can be combined with `scripts/rrf_fuse.py`.
 

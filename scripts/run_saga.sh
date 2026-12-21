@@ -17,8 +17,10 @@ OUTPUT_DIR=$8
 DOCID_MODE=${DOCID_MODE:-id}
 
 DOCID_ARGS=()
+INSTRUCTION_CONFIG=configs/stard.json
 if [[ "$DOCID_MODE" == "name" ]]; then
   DOCID_ARGS+=(--prefer-document-name)
+  INSTRUCTION_CONFIG=configs/lexrag.json
 elif [[ "$DOCID_MODE" != "id" ]]; then
   echo "DOCID_MODE must be 'id' or 'name'" >&2
   exit 2
@@ -37,6 +39,7 @@ python scripts/retrieve.py \
   --queries "$QUERIES" \
   --documents "$LAWS" \
   --query-view raw \
+  --instruction-config "$INSTRUCTION_CONFIG" \
   --document-view raw \
   "${DOCID_ARGS[@]}" \
   --model "$MODEL" \
@@ -48,6 +51,7 @@ python scripts/retrieve.py \
   --queries "$OUTPUT_DIR/caf_compact_rp.jsonl" \
   --documents "$OUTPUT_DIR/aaf_compact_rp.jsonl" \
   --query-view caf \
+  --instruction-config "$INSTRUCTION_CONFIG" \
   --document-view aaf \
   "${DOCID_ARGS[@]}" \
   --model "$MODEL" \

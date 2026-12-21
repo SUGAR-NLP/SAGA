@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import argparse
+import json
+from pathlib import Path
 
 from saga.frames import document_id, linearize_aaf, linearize_caf, raw_document_text, raw_query_text
 from saga.io import read_jsonl, write_run
@@ -24,6 +26,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--document-view", choices=("raw", "aaf"), default="raw")
     parser.add_argument("--include-history", action="store_true")
     parser.add_argument("--instruction", default=None)
+    parser.add_argument("--instruction-config", help="Dataset JSON for query instructions only.")
     parser.add_argument("--prefer-document-name", action="store_true")
     parser.add_argument("--top-k", type=int, default=100)
     parser.add_argument("--batch-size", type=int, default=8)
@@ -52,12 +55,16 @@ def main() -> None:
         linearize_aaf(row) if args.document_view == "aaf" else raw_document_text(row)
         for row in document_rows
     ]
-    default_instruction = (
-        RAW_INSTRUCTION
-        if args.query_view == "raw" and args.document_view == "raw"
-        else STRUCTURED_INSTRUCTION
-    )
+    raw = args.query_view == "raw" and args.document_view == "raw"
+    default_instruction = RAW_INSTRUCTION if raw else STRUCTURED_INSTRUCTION
+    if args.instruction_config:
+        config = json.loads(Path(args.instruction_config).read_text(encoding="utf-8"))
+        key = "raw_query_instruction" if raw else "structured_query_instruction"
+        default_instruction = config[key]
+        if not isinstance(default_instruction, str) or not default_instruction.strip():
+            raise ValueError(f"Invalid {key} in {args.instruction_config}")
     instruction = args.instruction or default_instruction
+    print(f"Query instruction: {instruction!r}", flush=True)
     instructed_queries = [detailed_instruction(instruction, text) for text in query_texts]
 
     encoder = DenseEncoder(

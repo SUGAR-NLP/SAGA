@@ -2,7 +2,9 @@
 
 ## Main settings
 
-The paper uses exact full-corpus retrieval with FAISS `IndexFlatIP` over L2-normalized embeddings. Qwen3-Embedding-4B encodes both streams with last-token pooling, a maximum input length of 4096, and an instruction prepended only to query inputs.
+This release uses exact full-corpus retrieval with FAISS `IndexFlatIP` over L2-normalized embeddings. Qwen3-Embedding-4B encodes both streams with last-token pooling, a maximum input length of 4096, and an instruction prepended only to query inputs.
+
+The two datasets share the raw and structured instruction defaults of the original retrieval scripts. The archived STARD run logs identify the streams and output files but do not record command-line instruction overrides. These are reproduction defaults, not independently verified runtime transcripts. The runner reads only the instruction keys from `configs/lexrag.json` (name IDs) or `configs/stard.json` (numeric IDs). Model and alpha are positional arguments. Manual retrieval uses the same defaults; `--instruction` overrides `--instruction-config`. The effective instruction is printed before encoding.
 
 The compact query-side view centers on dispute issues, core facts, and missing facts, while retaining case type and remedy goals as contextual descriptors. This matches the cached `compact_rp` view used for the reported runs.
 
@@ -15,7 +17,7 @@ For LexRAG, the fusion weight is 0.6 for the raw stream and 0.4 for the structur
 3. Apply the `compact_rp` preset with `scripts/make_field_ablations.py`.
 4. Run raw query-to-statute retrieval.
 5. Run compact CAF-to-AAF retrieval.
-6. Fuse the two runs with the development-selected weight.
+6. Fuse the two runs with the raw weight selected on LexRAG development (0.6) or STARD training (0.8). Do not tune on STARD development.
 7. Evaluate on the final reporting split.
 
 `generate_aaf.py` applies the list deduplication, procedural-scope mapping, and law-domain normalization used before the reported retrieval runs. For previously generated caches, apply the same step with `scripts/normalize_aaf.py` before creating the `compact_rp` view.
@@ -40,9 +42,11 @@ For the no-CAF control, pair the raw query with AAF while retaining the same raw
 
 ## CAF regeneration
 
-Run `generate_caf.py` again with the same prompt and GPT-4o-mini for run-to-run regeneration. Pass another OpenAI-compatible model identifier through `--model` to evaluate extractor sensitivity while keeping the AAFs and retrieval pipeline fixed.
+Use a fresh output path for each run of `generate_caf.py`; otherwise completed IDs are skipped. Keep the same prompt and GPT-4o-mini for regeneration or pass another identifier through `--model` for sensitivity analysis, holding AAFs and retrieval fixed.
 
 ## Reproducibility checklist
+
+Dependencies specify minimum versions, not a historical lockfile. The deterministic tests and STARD conversion were checked with Python 3.14.0; this does not certify GPU dependencies. For a new run, record `python --version`, `python -m pip freeze` and `nvidia-smi` alongside the run logs. The original complete CUDA and package lockfile is not included.
 
 - Record the exact model revision and inference dtype.
 - Keep query and document identifiers unchanged across views.

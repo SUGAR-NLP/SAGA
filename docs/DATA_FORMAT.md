@@ -20,6 +20,10 @@ The generation scripts also accept the original LexRAG field name `type` in plac
 
 LexRAG is split by conversation with `scripts/prepare_lexrag_splits.py` using an 80/10/10 case-level split and seed 42. All turns from a conversation are assigned to the same split.
 
+## STARD queries and judgments
+
+For STARD use `scripts/prepare_stard.py` (see README). Each official query is a single turn with an empty history and the constant type `一般法律咨询`, not a label inferred from qrels. The converter accepts two-column development and four-column training judgments and writes numeric statute IDs as strings.
+
 ## Statutes
 
 ```json
