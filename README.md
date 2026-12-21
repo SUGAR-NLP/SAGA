@@ -1,6 +1,11 @@
-# SAGA
+# SAGA: Structured Applicability-Guided Alignment for Conversational Legal Retrieval
 
-Official implementation of **SAGA: Structured Applicability-Guided Alignment for Conversational Legal Retrieval**.
+[![EMNLP 2026](https://img.shields.io/badge/EMNLP-2026-blue)](https://aclanthology.org/2026.emnlp-main.702/)
+[![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b)](https://aclanthology.org/2026.emnlp-main.702.pdf)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue)](https://www.python.org/downloads/)
+[![Cite SAGA](https://img.shields.io/badge/Cite-BibTeX-green)](#citation)
+
+This repository contains the official implementation of [**SAGA**](https://aclanthology.org/2026.emnlp-main.702/), published at **EMNLP 2026**.
 
 SAGA is a training-free, dual-stream retrieval framework. It combines:
 
